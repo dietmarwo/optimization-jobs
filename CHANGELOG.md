@@ -12,6 +12,21 @@ revision. 0.3.0 is the first version on crates.io.
 
 - The registry records in `docs/discovery/` name optimization-jobs 0.6.0,
   installed from crates.io on 28 November 2026.
+- The domain-evaluator tutorials install `fcmaes` 2.4.0 (was 2.3.0), the
+  structured tutorials `lp-ip-craft` 0.35.0 (was 0.33.0) and `fcmaes-rust`
+  0.6.0 (was 0.5.0). Since LP-IP-craft recorded its chapters with 0.34.0 and
+  later, the structured tutorials had failed against 0.33.0 since 30 November.
+  LP10 and X1 are recorded again: objectives are unchanged, the X1 MIP takes
+  10 nodes and 13 iterations instead of 11 and 14, and the summaries carry
+  the new version labels and option keys. The simulator lessons keep their
+  pins; they were not rerun.
+- The guide (both copies) names `fcmaes-core` 0.6 and `lp-ip-craft` 0.35 in
+  its Rust snippet, CPython 3.14 for fcmaes and fcmaes-rust, and what
+  `hansen_reference` adds in fcmaes 2.4.0 and fcmaes-rust 0.6.0. The
+  catalog, the release history and the registry records in `docs/discovery/`
+  name the releases of 11 and 14 December 2026, which were installed from
+  PyPI and crates.io on 14 December and ran. `docs/job-api.md` names crate
+  version 0.6.0.
 
 ## [0.6.0] - 2026-11-28
 
