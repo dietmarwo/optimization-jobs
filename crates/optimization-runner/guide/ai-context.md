@@ -245,7 +245,7 @@ requirements and, where there are any, our own dependencies.
 
 ```sh
 python -m pip install fcmaes        # fast-cma-es; CPython 3.10+
-python -m pip install fcmaes-rust   # import fcmaes_rust; CPython 3.11-3.13
+python -m pip install fcmaes-rust   # import fcmaes_rust; CPython 3.11-3.14
 python -m pip install lp-ip-craft   # import lp_ip_craft; CPython 3.10+
 python -m pip install sqp-craft     # import sqp_craft; CPython 3.10+
 ```
@@ -254,9 +254,9 @@ The two craft packages have abi3 wheels for Linux x86_64, Windows x64 and
 macOS x86_64/arm64; elsewhere pip builds them from the sdist with Rust 1.85
 or newer.
 
-fcmaes has wheels for CPython 3.10–3.13 on x86-64 Linux and Windows and on
-macOS (Intel and Apple Silicon). Elsewhere, for example Python 3.14 or Linux
-aarch64, pip builds the sdist. That build needs a C++17 compiler and either
+fcmaes has wheels for CPython 3.10–3.14 (3.14 from 2.4.0) on x86-64 Linux
+and Windows and on macOS (Intel and Apple Silicon). Elsewhere, for example
+Linux aarch64, pip builds the sdist. That build needs a C++17 compiler and either
 a system Eigen 3.4 or
 `--config-settings=cmake.define.FCMAES_FETCH_EIGEN=ON`.
 
@@ -268,7 +268,7 @@ https://rustup.rs, and pip fetches the build backends itself.
 git clone https://github.com/dietmarwo/fast-cma-es
 (cd fast-cma-es && python -m pip install . --config-settings=cmake.define.FCMAES_FETCH_EIGEN=ON)
 # CPython 3.10+; LP-IP-craft (Rust 1.85+), SQP-craft (Rust 1.85+ and a C linker),
-# fcmaes-rust (Rust 1.88+, CPython 3.11-3.13)
+# fcmaes-rust (Rust 1.88+, CPython 3.11-3.14)
 git clone https://github.com/dietmarwo/LP-IP-craft
 (cd LP-IP-craft && python -m pip install .)
 git clone https://github.com/dietmarwo/SQP-craft
@@ -292,7 +292,11 @@ the PGPE fixes of fcmaes 2.2.0 and, in the fcmaes-rust job worker, the
 fcmaes 2.3.0 and fcmaes-rust 0.5.0 (27 November 2026) spend less time per
 evaluation. fcmaes 2.3.0 also changes results at equal settings: CMA-ES no
 longer stops early, and CR-FM-NES, PGPE and Dual Annealing keep to the
-evaluation budget. Check the
+evaluation budget. fcmaes 2.4.0 and fcmaes-rust 0.6.0 (14 December 2026) add
+the CMA-ES option `hansen_reference`, which runs Nikolaus Hansen's reference
+CMA-ES instead of active CMA-ES (c-cmaes in fcmaes, a Rust port of it in
+fcmaes-rust), and wheels for CPython 3.14; with the option off, results are
+those of 2.3.0 and 0.5.0. Check the
 registry for the installed version; for changes after the latest release,
 build from source, for example
 `python -m pip install "git+https://github.com/dietmarwo/fast-cma-es" --config-settings=cmake.define.FCMAES_FETCH_EIGEN=ON`,
@@ -302,10 +306,10 @@ and in Rust use git dependencies ([below](#rust-crates)).
 
 ```toml
 [dependencies]
-fcmaes-core = "0.5"          # 0.4.0 or later has jSO, crfmnes_bite and repair_z
+fcmaes-core = "0.6"          # 0.4.0 or later has jSO, crfmnes_bite and repair_z
 # LP/MIP: the model, options and checks, and the solver
-lp-ip-craft = "0.33"
-lp-ip-craft-native = "0.33"
+lp-ip-craft = "0.35"
+lp-ip-craft-native = "0.35"
 # Smooth NLP: the core (ProblemSpec, NlpProblem), the solver and a QP backend
 sqp-craft = "0.21"
 sqp-craft-solver = "0.21"
@@ -313,7 +317,7 @@ sqp-craft-clarabel = "0.21"  # or sqp-craft-activeset
 ```
 
 LP-IP-craft and SQP-craft are on crates.io since October 2026; the versions
-above are those of 27 November 2026. If a version is not on crates.io yet, or for changes after the latest
+above are the latest as of 14 December 2026. If a version is not on crates.io yet, or for changes after the latest
 release, use git dependencies, ideally with a pinned `rev`, for example
 `lp-ip-craft = { git = "https://github.com/dietmarwo/LP-IP-craft", rev = "..." }`.
 

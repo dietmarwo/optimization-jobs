@@ -25,12 +25,14 @@ crates.io:
 | SQP-craft | PyPI `sqp-craft` 0.17.0, crates.io `sqp-craft`, `sqp-craft-parallel`, `sqp-craft-activeset`, `sqp-craft-clarabel`, `sqp-craft-solver` 0.17.0 (first release) |
 | optimization-jobs | crates.io `optimization-job-api` and `optimization-runner` 0.3.0 (first release) |
 
-Later releases, as of 27 November 2026: optimization-jobs 0.4.0 (29 October),
+Later releases, as of 14 December 2026: optimization-jobs 0.4.0 (29 October),
 0.4.1 (15 November) and 0.5.0 (20 November); SQP-craft 0.18.0 (10 November),
 0.19.0 and 0.20.0 (16 November); LP-IP-craft 0.30.0 and fcmaes-rust 0.3.0
 (16 November); fast-cma-es 2.2.0 and fcmaes-rust 0.4.0 (20 November);
 LP-IP-craft 0.31.0, 0.32.0 and 0.33.0, SQP-craft 0.21.0, fcmaes-rust 0.5.0
-and fast-cma-es 2.3.0 (27 November). The
+and fast-cma-es 2.3.0 (27 November); optimization-jobs 0.6.0 (28 November);
+LP-IP-craft 0.34.0 (30 November) and 0.35.0 (11 December); fast-cma-es 2.4.0
+and fcmaes-rust 0.6.0 (14 December). The
 table above records the first releases and is not updated.
 
 Still open: step 5 (outreach with a compatibility example) and the MCP

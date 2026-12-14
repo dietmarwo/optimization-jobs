@@ -134,13 +134,22 @@ CR-FM-NES within the budget (`fcmaes`), CR-FM-NES with population 31
 the README example (`sqp-craft`); a new crate built against `fcmaes-core`
 0.5.0, `lp-ip-craft` and `lp-ip-craft-native` 0.33.0 and `sqp-craft`,
 `sqp-craft-solver` and `sqp-craft-clarabel` 0.21.0 from crates.io ran their
-README examples:
+README examples. The fast-cma-es, fcmaes-rust and LP-IP-craft rows were
+updated on 2026-12-14 after `fcmaes` 2.4.0 and `fcmaes-rust` 0.6.0 of that
+day and `lp-ip-craft` 0.35.0 of 11 December: `fcmaes` 2.4.0, `fcmaes-rust`
+0.6.0, `lp-ip-craft` 0.35.0 and `sqp-craft` 0.21.0 were installed from PyPI
+into one clean CPython 3.12 environment and ran CMA-ES with
+`hansen_reference` (`fcmaes`, `fcmaes-rust`) and the README example
+(`lp-ip-craft`); all four also installed from wheels on CPython 3.14. A new
+crate built against `fcmaes-core` 0.6.0 and `lp-ip-craft` and
+`lp-ip-craft-native` 0.35.0 from crates.io ran the `fcmaes-core` README
+example, CMA-ES with `hansen_reference` and the native solve example:
 
 | Repository | Published | Still source-only |
 | --- | --- | --- |
-| fast-cma-es | PyPI `fcmaes` 2.3.0 | Changes after its latest release |
-| fcmaes-rust | crates.io `fcmaes-core`, PyPI `fcmaes-rust` 0.5.0 | Job worker, surrogate and other internal crates |
-| LP-IP-craft | PyPI `lp-ip-craft`, crates.io `lp-ip-craft`, `lp-ip-craft-native` 0.33.0 | Job worker |
+| fast-cma-es | PyPI `fcmaes` 2.4.0 | Changes after its latest release |
+| fcmaes-rust | crates.io `fcmaes-core`, PyPI `fcmaes-rust` 0.6.0 | Job worker, surrogate and other internal crates |
+| LP-IP-craft | PyPI `lp-ip-craft`, crates.io `lp-ip-craft`, `lp-ip-craft-native` 0.35.0 | Job worker |
 | SQP-craft | PyPI `sqp-craft`, crates.io `sqp-craft`, `-parallel`, `-activeset`, `-clarabel`, `-solver` 0.21.0 | Job worker |
 | optimization-jobs | crates.io `optimization-job-api`, `optimization-runner` 0.6.0 | — |
 
